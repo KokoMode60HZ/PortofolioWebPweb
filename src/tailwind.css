@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-white text-slate-900; font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-semibold cursor-pointer; }
+  .btn-primary { @apply text-white bg-gradient-to-tr from-blue-600 to-orange-500; }
+  .btn-ghost { @apply bg-white border border-slate-200 text-slate-800; }
+  .btn-danger { @apply bg-white border border-red-200 text-red-600; }
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portofolio - Faustin Hosea Federiko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tailwind.css" />
+  <script src="https://kit.fontawesome.com/a2b1a2b1a2.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="fixed inset-0 -z-10 w-full h-full bg-gradient-to-tr from-blue-100 via-orange-100 to-purple-200">
+    <div class="absolute inset-0 w-full h-full backdrop-blur-2xl"></div>
+  </div>
+  <header class="sticky top-0 z-10 bg-white/70 border-b border-slate-200 font-montserrat backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl text-white font-bold bg-gradient-to-tr from-blue-600 to-orange-500">FHF</span>
+        <div>
+          <h1 class="text-base font-bold">Faustin Hosea Federiko</h1>
+          <p class="text-xs text-slate-500">RPL — SMKN 8 Malang</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-4">
+  <a class="text-slate-800 font-medium transition-transform duration-200 hover:scale-105 hover:shadow-md px-2 py-1 rounded-lg" href="#about">Tentang</a>
+  <a class="text-slate-800 font-medium transition-transform duration-200 hover:scale-105 hover:shadow-md px-2 py-1 rounded-lg" href="#skills">Kemampuan</a>
+  <a class="text-slate-800 font-medium transition-transform duration-200 hover:scale-105 hover:shadow-md px-2 py-1 rounded-lg" href="#projects">Project</a>
+  <a href="/login" title="Admin" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-extrabold text-lg bg-gradient-to-tr from-orange-500 to-blue-600 text-white shadow-lg border-2 border-orange-400 hover:scale-110 hover:shadow-2xl transition-all duration-300">
+    <span class="inline-block"><i class="fas fa-user-shield"></i></span> ADMIN
+  </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="py-10">
+  <div class="max-w-6xl mx-auto px-8 py-8 grid md:grid-cols-2 gap-6 items-center bg-white/60 rounded-2xl shadow-xl backdrop-blur-lg">
+      <div>
+        <h2 class="text-3xl font-bold">Halo! Saya Faustin Hosea Federiko <h1 class="text-2xl font-montserrat">Bisa Dipanggil Fiko</h1></h2>
+        <p class="text-slate-500">Siswa SMKN 8 Malang, Jurusan Rekayasa Perangkat Lunak</p>
+        <p class="mt-3"></p>
+        <a href="#projects" class="btn btn-primary mt-4">Lihat Project</a>
+      </div>
+      <div class="flex md:justify-end">
+        <div id="profileCarousel" class="relative w-full max-w-md rounded-2xl shadow-card overflow-hidden">
+          <div id="profileImages" class="w-full h-full">
+            <!-- Gambar akan diisi lewat JS -->
+          </div>
+          <button id="prevProfile" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white bg-opacity-70 rounded-full p-2 shadow hover:bg-orange-100 z-10"><i class="fas fa-chevron-left"></i></button>
+          <button id="nextProfile" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white bg-opacity-70 rounded-full p-2 shadow hover:bg-orange-100 z-10"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="py-12">
+  <div class="max-w-6xl mx-auto px-8 py-8 bg-white/60 rounded-2xl shadow-xl backdrop-blur-lg">
+      <h3 class="text-2xl font-semibold mb-3">Tentang Saya</h3>
+      <p>Saya merupakan siswa SMKN 8 Malang yang mengambil jurusan RPL , Saya pernah PKL di PT.LJN di singosari , di sana saya sebagai FrontEnd Engineer</p>
+    </div>
+  </section>
+
+  <section id="skills" class="py-12 bg-slate-50">
+  <div class="max-w-6xl mx-auto px-8 py-8 bg-white/60 rounded-2xl shadow-xl backdrop-blur-lg">
+  <h3 class="text-3xl font-extrabold mb-5 tracking-wide">Kemampuan</h3>
+  <div class="flex overflow-x-auto gap-6 pb-4 snap-x snap-mandatory" style="scrollbar-width:thin;">
+        <!-- HTML Card -->
+        <div class="skill-card min-w-[220px] md:min-w-[260px] snap-center bg-white rounded-2xl shadow-card p-8 flex flex-col items-center justify-center border border-slate-200 transition-transform duration-300 hover:scale-110 hover:shadow-xl cursor-pointer" data-skill="html">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" class="w-20 h-20 mb-3">
+          <span class="font-extrabold text-xl md:text-2xl tracking-wide">HTML</span>
+        </div>
+        <!-- CSS Card -->
+        <div class="skill-card min-w-[220px] md:min-w-[260px] snap-center bg-white rounded-2xl shadow-card p-8 flex flex-col items-center justify-center border border-slate-200 transition-transform duration-300 hover:scale-110 hover:shadow-xl cursor-pointer" data-skill="css">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" class="w-20 h-20 mb-3">
+          <span class="font-extrabold text-xl md:text-2xl tracking-wide">CSS</span>
+        </div>
+        <!-- JavaScript Card -->
+        <div class="skill-card min-w-[220px] md:min-w-[260px] snap-center bg-white rounded-2xl shadow-card p-8 flex flex-col items-center justify-center border border-slate-200 transition-transform duration-300 hover:scale-110 hover:shadow-xl cursor-pointer" data-skill="javascript">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="w-20 h-20 mb-3">
+          <span class="font-extrabold text-xl md:text-2xl tracking-wide">JavaScript</span>
+        </div>
+        <!-- Node.js Card -->
+        <div class="skill-card min-w-[220px] md:min-w-[260px] snap-center bg-white rounded-2xl shadow-card p-8 flex flex-col items-center justify-center border border-slate-200 transition-transform duration-300 hover:scale-110 hover:shadow-xl cursor-pointer" data-skill="nodejs">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" class="w-20 h-20 mb-3">
+          <span class="font-extrabold text-xl md:text-2xl tracking-wide">Node.js</span>
+        </div>
+        <!-- Express.js Card -->
+        <div class="skill-card min-w-[220px] md:min-w-[260px] snap-center bg-white rounded-2xl shadow-card p-8 flex flex-col items-center justify-center border border-slate-200 transition-transform duration-300 hover:scale-110 hover:shadow-xl cursor-pointer" data-skill="expressjs">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js" class="w-20 h-20 mb-3 bg-white p-1 rounded" style="background:#fff;">
+          <span class="font-extrabold text-xl md:text-2xl tracking-wide">Express.js</span>
+        </div>
+      </div>
+      <!-- Modal Skill Info -->
+      <div id="skillModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 transition-opacity duration-200 hidden">
+        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-xs w-full text-center relative animate-modal">
+          <img id="skillModalImg" src="" alt="Logo Skill" class="w-14 h-14 mx-auto mb-3" style="display:none;" />
+          <h4 id="skillModalTitle" class="text-lg font-bold mb-2"></h4>
+          <p id="skillModalDesc" class="text-slate-700 mb-4"></p>
+          <button id="closeSkillModal" class="btn btn-primary w-full">Tutup</button>
+        </div>
+      </div>
+      <style>
+        /* Scrollbar custom untuk horizontal */
+        #skills .overflow-x-auto::-webkit-scrollbar {
+          height: 6px;
+        }
+        #skills .overflow-x-auto::-webkit-scrollbar-thumb {
+          background: #cbd5e1;
+          border-radius: 6px;
+        }
+        /* Font unik Montserrat */
+        body, .font-montserrat, .skill-card, .btn, .filter-btn, nav a, [title="Admin"] {
+          font-family: 'Montserrat', Arial, sans-serif !important;
+        }
+        /* Animasi tombol dan card */
+        .btn, .filter-btn, .skill-card, nav a, [title="Admin"] {
+          transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn:hover, .filter-btn:hover, .skill-card:hover, nav a:hover, [title="Admin"]:hover {
+          transform: scale(1.08);
+          box-shadow: 0 6px 24px 0 #cbd5e1;
+        }
+        /* Animasi muncul per card saat digeser */
+        .skill-card {
+          opacity: 0.7;
+          transform: scale(0.96);
+        }
+        .skill-card.visible {
+          opacity: 1;
+          transform: scale(1);
+          transition: opacity 0.4s, transform 0.4s;
+        }
+        /* Modal animasi */
+        @keyframes modalIn {
+          from { opacity: 0; transform: scale(0.9); }
+          to { opacity: 1; transform: scale(1); }
+        }
+        .animate-modal {
+          animation: modalIn 0.2s;
+        }
+      </style>
+    </div>
+  </section>
+
+  <section id="projects" class="py-12">
+  <div class="max-w-6xl mx-auto px-8 py-8 bg-white/60 rounded-2xl shadow-xl backdrop-blur-lg">
+      <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+        <div class="flex items-center gap-3 flex-wrap">
+          <h3 class="text-2xl font-semibold">Project</h3>
+        
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="filter-btn border bg-white border-slate-200 text-slate-800 px-3 py-2 rounded-lg font-semibold" data-filter="all">Semua</button>
+          <button class="filter-btn border bg-white border-slate-200 text-slate-800 px-3 py-2 rounded-lg font-semibold" data-filter="pkl">PKL</button>
+          <button class="filter-btn border bg-white border-slate-200 text-slate-800 px-3 py-2 rounded-lg font-semibold" data-filter="personal">Personal</button>
+          <button class="filter-btn border bg-white border-slate-200 text-slate-800 px-3 py-2 rounded-lg font-semibold" data-filter="sekolah">Sekolah</button>
+        </div>
+      </div>
+      <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 py-5 text-center text-slate-500">
+    © <span id="year"></span> Faustin Hosea Federiko • RPL — SMKN 8 Malang
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script>
+    const profileImages = document.getElementById('profileImages');
+    let currentProfile = 0;
+    // Use a single manual image placed in /public/img/ as requested.
+    // Place your picture at public/img/profile.jpg (accessible as /img/profile.jpg)
+    let profilePhotos = ['public/img/guweh1.jpg'];
+    function loadProfilePhotos(){
+      currentProfile = 0;
+      showProfile(currentProfile);
+    }
+    function showProfile(idx) {
+      // Animasi fade out
+      if(profileImages.firstChild){
+        profileImages.firstChild.style.opacity = '0';
+        setTimeout(()=>{profileImages.innerHTML = '';}, 300);
+      }else{
+        profileImages.innerHTML = '';
+      }
+      setTimeout(()=>{
+        const img = document.createElement('img');
+  let src = profilePhotos.length > 0 ? profilePhotos[idx] : '';
+        img.src = src || 'https://placehold.co/400x400?text=Foto+Profil';
+        img.alt = 'Foto Faustin';
+        img.className = 'w-2/3 md:w-1/2 h-44 md:h-56 rounded-2xl object-cover mx-auto transition-all duration-700 ease-in-out opacity-0 bg-slate-100';
+        img.onerror = function(){this.src='https://placehold.co/400x400?text=Foto+Profil';};
+        profileImages.appendChild(img);
+        setTimeout(()=>{img.style.opacity='1';},10);
+      }, 320);
+    }
+    function nextProfile() {
+      currentProfile = (currentProfile + 1) % profilePhotos.length;
+      showProfile(currentProfile);
+    }
+    function prevProfile() {
+      currentProfile = (currentProfile - 1 + profilePhotos.length) % profilePhotos.length;
+      showProfile(currentProfile);
+    }
+    document.getElementById('nextProfile').onclick = nextProfile;
+    document.getElementById('prevProfile').onclick = prevProfile;
+  loadProfilePhotos();
+  // Autoplay
+  setInterval(()=>{ if(profilePhotos.length>0) nextProfile(); }, 3500);
+  </script>
+  <script>
+  // Animasi muncul per card saat digeser (intersection observer)
+  const observer = new window.IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }else{
+        entry.target.classList.remove('visible');
+      }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('.skill-card').forEach(card => observer.observe(card));
+    // Keterangan skill
+    const skillInfo = {
+      html: {
+        title: "HTML",
+        desc: "HTML (HyperText Markup Language) adalah bahasa standar untuk membuat dan menyusun halaman web.",
+        img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+      },
+      css: {
+        title: "CSS",
+        desc: "CSS (Cascading Style Sheets) digunakan untuk mengatur tampilan dan layout halaman web.",
+        img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+      },
+      javascript: {
+        title: "JavaScript",
+        desc: "JavaScript adalah bahasa pemrograman yang digunakan untuk membuat halaman web interaktif.",
+        img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+      },
+      nodejs: {
+        title: "Node.js",
+        desc: "Node.js adalah runtime JavaScript di server, memungkinkan pembuatan aplikasi backend dengan JS.",
+        img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
+      },
+      expressjs: {
+        title: "Express.js",
+        desc: "Express.js adalah framework web untuk Node.js yang memudahkan pembuatan API dan aplikasi web.",
+        img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
+      }
+    };
+    // Modal logic
+    const skillModal = document.getElementById('skillModal');
+    const skillModalTitle = document.getElementById('skillModalTitle');
+    const skillModalDesc = document.getElementById('skillModalDesc');
+    const skillModalImg = document.getElementById('skillModalImg');
+    const closeSkillModal = document.getElementById('closeSkillModal');
+    document.querySelectorAll('.skill-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        const key = this.getAttribute('data-skill');
+        const info = skillInfo[key] || {title:'Skill',desc:'Skill belum ada keterangan.',img:''};
+        skillModalTitle.textContent = info.title;
+        skillModalDesc.textContent = info.desc;
+        if(info.img){
+          skillModalImg.src = info.img;
+          skillModalImg.style.display = '';
+          skillModalImg.alt = info.title;
+        }else{
+          skillModalImg.style.display = 'none';
+        }
+        skillModal.classList.remove('hidden');
+        skillModal.classList.add('flex');
+      });
+    });
+    closeSkillModal.addEventListener('click', function() {
+      skillModal.classList.add('hidden');
+      skillModal.classList.remove('flex');
+    });
+    skillModal.addEventListener('click', function(e) {
+      if (e.target === skillModal) {
+        skillModal.classList.add('hidden');
+        skillModal.classList.remove('flex');
+      }
+    });
+  </script>
+  <script>
+    // Smooth scroll animasi untuk navigasi
+    document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href').replace('#','');
+        const target = document.getElementById(targetId);
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>

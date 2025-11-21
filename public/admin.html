@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin • Portofolio Faustin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tailwind.css" />
+  <script src="https://kit.fontawesome.com/a2b1a2b1a2.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="fixed inset-0 -z-10 w-full h-full bg-gradient-to-tr from-blue-100 via-orange-100 to-purple-200">
+    <div class="absolute inset-0 w-full h-full backdrop-blur-2xl"></div>
+  </div>
+  <header class="sticky top-0 z-10 bg-white/70 border-b border-slate-200 font-montserrat backdrop-blur-xl">
+    <style>
+      body, .font-montserrat, .btn, .filter-btn, nav a, [title="Admin"], button {
+        font-family: 'Montserrat', Arial, sans-serif !important;
+      }
+      .btn, .filter-btn, nav a, [title="Admin"], button {
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .btn:hover, .filter-btn:hover, nav a:hover, [title="Admin"]:hover, button:hover {
+        transform: scale(1.08);
+        box-shadow: 0 6px 24px 0 #cbd5e1;
+      }
+    </style>
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl text-white font-bold bg-gradient-to-tr from-blue-600 to-orange-500">FHF</span>
+        <div>
+          <h1 class="text-base font-bold">Admin Dashboard</h1>
+          <p class="text-xs text-slate-500">Portofolio Faustin Hosea Federiko</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2">
+        <a class="text-slate-800 font-medium px-3 py-2 rounded-lg border border-slate-200" href="/">Lihat Situs</a>
+        <button id="logoutBtn" class="px-3 py-2 rounded-lg border border-red-200 text-red-600"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="py-10">
+  <div class="max-w-6xl mx-auto px-4 bg-white/60 rounded-2xl shadow-xl backdrop-blur-lg">
+      <h3 class="text-2xl font-semibold mb-4">Tambah / Edit Project</h3>
+      <!-- PROFILE UPLOAD REMOVED: manage profile images manually in public/img/ -->
+      <form id="projectForm" class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-white border border-slate-200 rounded-xl p-4 shadow-sm" enctype="multipart/form-data">
+        <input type="hidden" name="projectId" id="projectId" />
+        <div>
+          <label class="text-sm text-slate-500">Judul Project</label>
+          <input type="text" name="title" id="title" placeholder="Judul" required class="mt-1 w-full border border-slate-200 rounded-lg p-2.5" />
+        </div>
+        <div>
+          <label class="text-sm text-slate-500">Keterangan (tanpa link)</label>
+          <textarea name="description" id="description" placeholder="Deskripsi singkat..." rows="4" class="mt-1 w-full border border-slate-200 rounded-lg p-2.5"></textarea>
+        </div>
+        <div>
+          <label class="text-sm text-slate-500">Kategori</label>
+          <select name="category" id="category" required class="mt-1 w-full border border-slate-200 rounded-lg p-2.5">
+            <option value="pkl">PKL</option>
+            <option value="personal">Personal</option>
+            <option value="sekolah">Sekolah</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-sm text-slate-500">Github URL (opsional)</label>
+          <input type="url" name="github_url" id="github_url" placeholder="https://github.com/..." class="mt-1 w-full border border-slate-200 rounded-lg p-2.5" />
+        </div>
+        <div>
+          <label class="text-sm text-slate-500">Demo URL (opsional)</label>
+          <input type="url" name="demo_url" id="demo_url" placeholder="https://..." class="mt-1 w-full border border-slate-200 rounded-lg p-2.5" />
+        </div>
+        <div>
+    <label class="text-sm text-slate-500">Gambar (boleh banyak)</label>
+    <input type="file" name="images" id="images" multiple accept="image/*" class="mt-1 w-full border border-slate-200 rounded-lg p-2.5 file:mr-4 file:py-2 file:px-3 file:rounded-md file:border-0 file:bg-blue-50 file:text-blue-700" />
+    <div id="projectPreview" class="flex gap-2 mt-3 flex-wrap"></div>
+    <div id="projectOldFiles" class="flex gap-2 mt-2 flex-wrap"></div>
+    <button type="button" id="resetProjectImages" class="mt-2 px-3 py-1 rounded bg-red-100 text-red-600 text-xs font-semibold">Batalkan Semua</button>
+        </div>
+        <div class="md:col-span-2 flex gap-2">
+          <button type="submit" class="btn btn-primary" id="saveBtn">Simpan</button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">Reset</button>
+        </div>
+        <p id="formMsg" class="text-slate-500 md:col-span-2"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="py-12 bg-slate-50">
+  <div class="max-w-6xl mx-auto px-4 bg-white/60 rounded-2xl shadow-xl backdrop-blur-lg">
+      <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+        <h3 class="text-2xl font-semibold">Daftar Project (Preview)</h3>
+        <div class="flex gap-2 flex-wrap">
+          <button class="filter-btn border bg-white border-slate-200 text-slate-800 px-3 py-2 rounded-lg font-semibold" data-filter="all">Semua</button>
+          <button class="filter-btn border bg-white border-slate-200 text-slate-800 px-3 py-2 rounded-lg font-semibold" data-filter="pkl">PKL</button>
+          <button class="filter-btn border bg-white border-slate-200 text-slate-800 px-3 py-2 rounded-lg font-semibold" data-filter="personal">Personal</button>
+          <button class="filter-btn border bg-white border-slate-200 text-slate-800 px-3 py-2 rounded-lg font-semibold" data-filter="sekolah">Sekolah</button>
+        </div>
+      </div>
+      <div id="adminProjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <script src="/js/admin.js"></script>
+  <script>
+  (function(){
+    // --- Project images (append, preview, remove, reset) ---
+    const projectImagesInput = document.getElementById('images');
+    const projectPreview = document.getElementById('projectPreview');
+    const resetProjectImagesBtn = document.getElementById('resetProjectImages');
+    const projectOldFiles = document.getElementById('projectOldFiles');
+    let selectedProjectFiles = [];
+
+    function renderProjectPreview() {
+      projectPreview.innerHTML = '';
+      selectedProjectFiles.forEach((file, idx) => {
+        const url = URL.createObjectURL(file);
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative flex flex-col items-center';
+        wrapper.style.width = '96px';
+        wrapper.innerHTML = `
+          <div style="width:96px;height:96px;position:relative">
+            <img src="${url}" style="width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;" alt="Project Preview">
+            <button type="button" title="Hapus" style="position:absolute;top:4px;right:4px;background:#ef4444;color:#fff;border-radius:999px;border:0;padding:4px;cursor:pointer" onclick="(function(i){return function(){window.__removeProjectFile(i)} }(${idx}))()">×</button>
+          </div>
+          <div style="width:96px;text-align:center;margin-top:6px;font-size:12px;color:#334155;word-break:break-word">${file.name}</div>
+        `;
+        projectPreview.appendChild(wrapper);
+      });
+    }
+
+    window.__removeProjectFile = function(idx) {
+      selectedProjectFiles.splice(idx, 1);
+      renderProjectPreview();
+    };
+
+    projectImagesInput.addEventListener('change', function(e) {
+      const newFiles = Array.from(e.target.files || []);
+      newFiles.forEach(f => {
+        if (!selectedProjectFiles.some(x => x.name === f.name && x.size === f.size)) {
+          selectedProjectFiles.push(f);
+        }
+      });
+      renderProjectPreview();
+      // clear input so same file can be chosen again if needed
+      projectImagesInput.value = '';
+    });
+
+    resetProjectImagesBtn.addEventListener('click', function(){
+      selectedProjectFiles = [];
+      renderProjectPreview();
+    });
+
+    // Expose helper for admin.js to read/clear selected files
+    window.__getSelectedProjectFiles = function() { return selectedProjectFiles; };
+    window.__clearSelectedProjectFiles = function() { selectedProjectFiles = []; renderProjectPreview(); };
+
+    // Render old project files provided by backend (if any)
+    function renderOldProjectFiles(){
+      const files = window.oldProjectFiles || [];
+      projectOldFiles.innerHTML = '';
+      if(files.length === 0){
+        projectOldFiles.innerHTML = '<span class="text-xs text-slate-400">Tidak ada gambar lama.</span>';
+        return;
+      }
+      files.forEach(fn => {
+        const el = document.createElement('div');
+        el.className = 'text-xs text-slate-500';
+        el.style.marginRight = '8px';
+        el.textContent = fn;
+        projectOldFiles.appendChild(el);
+      });
+    }
+    renderOldProjectFiles();
+
+    // PROFILE UPLOAD/JS REMOVED: profile images are managed manually in /public/img/
+    // Keep existing project form submit auto-reload behavior
+    document.getElementById('projectForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // ...existing submit logic in /js/admin.js should handle the upload; keep reload for now
+      setTimeout(()=>{ window.location.reload(); }, 500);
+    });
+  })();
+  </script>
+</body>
+</html>
